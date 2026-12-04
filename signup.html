@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0000a6">
+  <meta name="description" content="West Middle School Ski Club punch card registration.">
+  <title>Punch cards | West Middle School Ski Club</title>
+  <link rel="icon" href="assets/favicon.ico?v=20261012-west" sizes="any">
+  <link rel="icon" href="assets/favicon-32.png?v=20261012-west" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261012-west" sizes="180x180">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="West Middle School Ski Club">
+  <meta property="og:title" content="West Middle School Ski Club · 2026–2027">
+  <meta property="og:description" content="Register for Timber Ridge ski club punch cards and view cardholder prices for lift tickets, rentals, tubing, and student ski lessons.">
+  <meta property="og:url" content="https://hanklumbard.github.io/west-middle-ski-club/">
+  <meta property="og:image" content="https://hanklumbard.github.io/west-middle-ski-club/assets/share-preview.png?v=20261012-west">
+  <meta property="og:image:secure_url" content="https://hanklumbard.github.io/west-middle-ski-club/assets/share-preview.png?v=20261012-west">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portage West Pioneers school logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="West Middle School Ski Club · 2026–2027">
+  <meta name="twitter:description" content="Timber Ridge punch card registration and cardholder prices.">
+  <meta name="twitter:image" content="https://hanklumbard.github.io/west-middle-ski-club/assets/share-preview.png?v=20261012-west">
+  <meta name="twitter:image:alt" content="Portage West Pioneers school logo">
+  <link rel="stylesheet" href="styles-registration-settings.css?v=20261012-turnstile">
+  <script src="config.js?v=20261012-static-registration" defer></script>
+  <script src="script.js?v=20261012-static-registration" defer></script>
+  <style>
+    .club-welcome .faq-button{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;padding:9px 16px;border:1px solid #0000a6;border-radius:8px;background:#0000a6;color:#fff;font-size:.94rem;font-weight:700;line-height:1.4;text-decoration:none;transition:background .15s ease}
+    .club-welcome .faq-button:hover{background:#000078;border-color:#000078}
+    .club-welcome .faq-button:focus-visible{outline:3px solid #d30909;outline-offset:3px}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="West Middle School Ski Club, home">
+        <img class="brand-logo" src="assets/westmiddle.svg" alt="" width="82" height="69">
+        <span class="brand-name">WEST MIDDLE SCHOOL <strong>SKI CLUB · '26-'27</strong></span>
+      </a>
+      <span class="header-price" hidden>PUNCH CARDS <strong id="headerPrices">Student $45 · Adult $45</strong></span>
+    </div>
+  </header>
+
+  <section class="wrap club-welcome" aria-label="A welcome from the ski club organizer">
+    <p>Hi, I’m Henry Lumbard! I’m taking over the WMS Ski Club from Mr. Righter following his retirement. I’m a longtime WMS parent, with Elli in 8th grade and Jacob in 6th grade (and Lucas now in 10th at PCHS). I’ll generally be at Timber Ridge on Thursdays and will try to grab a table. If I get one, I’ll mark it with a WMS flag—feel free to stop by, say hello, and leave your stuff there while you enjoy the slopes!</p>
+    <p>If you have any questions, please reach out any time! I’m happy to answer questions and give you more details about Timber Ridge and the club. <a href="mailto:Henrylumbard@gmail.com">Henrylumbard@gmail.com</a></p>
+    <a class="faq-button" href="faq.html">Ski Club FAQ <span aria-hidden="true">→</span></a>
+  </section>
+
+  <main class="wrap main-grid">
+    <div class="main-column">
+      <div class="intro">
+        <p class="eyebrow">TIMBER RIDGE · SKI CLUB</p>
+        <h1 id="pageTitle">Get your punch cards.</h1>
+        <p id="pageIntro">Enter your contact information and choose who needs a card. You’ll pay by Venmo after the registration is recorded.</p>
+      </div>
+
+      <div id="setupNotice" class="notice notice-setup" hidden role="status">Online registration is being set up. Please check back soon.</div>
+      <div id="errorNotice" class="notice notice-error" hidden role="alert" tabindex="-1"></div>
+      <div id="closedNotice" class="notice notice-closed" hidden role="status">Registration is closed while final pricing and details are being confirmed.</div>
+
+      <form id="signupForm" novalidate hidden>
+        <section class="form-section" aria-labelledby="guardianHeading">
+          <div class="section-heading"><span class="section-num">01</span><div><h2 id="guardianHeading">Parent or guardian</h2><p>We’ll use this contact information for your registration.</p></div></div>
+          <div class="field-grid two">
+            <label>First name <input name="firstName" autocomplete="given-name" required maxlength="80"></label>
+            <label>Last name <input name="lastName" autocomplete="family-name" required maxlength="80"></label>
+            <label>Email <input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></label>
+            <label>Cell phone <input name="cell" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30"></label>
+          </div>
+          <div class="field-grid address">
+            <label class="street">Street address <input name="street" autocomplete="street-address" required maxlength="160"></label>
+            <label>City <input name="city" autocomplete="address-level2" required maxlength="80"></label>
+            <label>State <input name="state" autocomplete="address-level1" required maxlength="40" value="MI"></label>
+            <label>ZIP code <input name="zip" autocomplete="postal-code" inputmode="numeric" required maxlength="15"></label>
+          </div>
+          <fieldset class="choice-fieldset" id="guardianChoice">
+            <legend>Does this parent or guardian need a punch card?</legend>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="guardianCard" value="yes" required><span>Yes, add my card</span></label>
+              <label class="choice"><input type="radio" name="guardianCard" value="no" required><span>No, I’m purchasing for others</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="form-section" aria-labelledby="peopleHeading">
+          <div class="section-heading"><span class="section-num">02</span><div><h2 id="peopleHeading">Other cardholders</h2><p>Add students or adults. Each person gets a punch card.</p></div></div>
+          <div id="peopleList" class="people-list"></div>
+          <button id="addPerson" class="add-button" type="button"><span aria-hidden="true">+</span> Add a person</button>
+        </section>
+
+        <section class="checkout" aria-labelledby="totalHeading">
+          <div><p class="checkout-label" id="totalHeading">Your punch cards</p><p id="cardCount" class="checkout-caption">Select who needs a card</p></div>
+          <strong id="total" class="total">$0</strong>
+          <div class="security-verification">
+            <div id="turnstileWidget"></div>
+            <p id="verificationStatus" class="fine-print" role="status">Loading security verification…</p>
+          </div>
+          <button id="submitButton" class="submit-button" type="submit">Register & continue to payment <span aria-hidden="true">→</span></button>
+          <p class="fine-print">Registration doesn’t charge you. Your payment is completed separately in Venmo.</p>
+        </section>
+      </form>
+
+      <section id="success" class="success" hidden tabindex="-1" aria-labelledby="successHeading">
+        <span class="success-icon" aria-hidden="true">✓</span>
+        <p class="eyebrow">REGISTRATION RECORDED</p>
+        <h2 id="successHeading">You’re all set to pay.</h2>
+        <p id="successSummary"></p>
+        <p class="notice notice-setup">Please <a href="mailto:Henrylumbard@gmail.com?subject=Late%20ski%20club%20signup">email Henry</a> to let him know you signed up. Include the registration ID below so he can find your signup.</p>
+        <div class="receipt"><span>Registration ID</span><strong id="receiptId"></strong><span>Amount due</span><strong id="receiptTotal"></strong><span>Venmo note</span><strong id="receiptNote"></strong></div>
+        <button id="copyNote" class="copy-button" type="button">Copy Venmo note</button>
+        <button id="copyAmount" class="copy-button" type="button">Copy amount</button>
+        <a id="venmoLink" class="submit-button payment-link" href="https://venmo.com/u/Henry-Lumbard-1" target="_blank" rel="noopener noreferrer">Pay with Venmo <span aria-hidden="true">↗</span></a>
+        <p class="payment-note">Last four digits of my phone are <strong>6990</strong> if asked.</p>
+        <p><a id="venmoWebLink" href="https://account.venmo.com/pay" target="_blank" rel="noopener noreferrer" hidden>Use the Venmo website instead</a></p>
+        <p class="payment-note">Pay <strong>@Henry-Lumbard-1</strong>. Confirm the recipient, amount, and note in Venmo before sending. If the amount or note is blank, enter the values shown above. Your registration shows unpaid until the organizer marks it paid.</p>
+      </section>
+    </div>
+
+    <aside class="side-column" hidden aria-label="Punch card information">
+      <div class="info-card">
+        <div class="price-head">
+          <span>SKI CLUB PUNCH CARDS</span>
+          <div class="card-prices">
+            <div>Student<strong id="studentCardPrice">$45</strong></div>
+            <div>Adult<strong id="adultCardPrice">$45</strong></div>
+          </div>
+        </div>
+        <div class="info-body">
+          <a class="resort-logo-link" href="https://www.timberridgeski.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Timber Ridge Ski Area">
+            <img src="assets/timberridge.png" alt="Timber Ridge Ski Area" width="320" height="128">
+          </a>
+          <h2>Cardholder discounts</h2>
+          <div class="rate"><span>Student lift ticket</span><strong id="studentLiftPrice">$28</strong><small id="studentLiftNote">Any day</small><small class="regular-price">Regularly $47–$54 ages 7–12</small><small class="regular-price">Regularly $52–$64 ages 13–high school senior</small></div>
+          <div class="rate"><span>Adult weekday lift ticket</span><strong id="adultWeekdayLiftPrice">$28</strong><small>Weekdays and non-holidays</small><small class="regular-price">Regularly $52</small></div>
+          <div class="rate"><span>Adult weekend/holiday lift ticket</span><strong id="adultWeekendLiftPrice">$33</strong><small>Weekends and holidays</small><small class="regular-price">Regularly $64</small></div>
+          <div class="rate"><span>Ski rental</span><strong id="rentalPrice">$26</strong><small class="regular-price">Regularly $40</small></div>
+          <div class="rate"><span>Snowboard rental</span><strong id="snowboardRentalPrice">$40</strong><small class="regular-price">Regularly $40</small></div>
+          <div class="rate"><span>Tubing</span><strong id="tubingPrice">$20</strong><small id="tubingDetails">Three 2-hour sessions per card · $20 per session</small><small>Redeem at the ticket window · Discount unavailable online</small><small class="regular-price" id="tubingRegularPrice">Regularly $28 per session</small></div>
+          <div class="rate"><span>Introductory ski lessons</span><strong id="studentLessonPrice">$10</strong><small>Students ages 7–high school senior · Two introductory lessons per card · $10 each</small><small>On the designated club day during the first 2–4 weeks · Scheduling required: (269) 694-9449 ext. 122</small><small class="regular-price" id="studentLessonRegularPrice">Regularly $40 each</small></div>
+          <p class="info-foot" id="discountFoot">Lift tickets, rentals, tubing, and lessons are paid for separately at the rates shown.</p>
+          <p class="info-foot">Present your punch card at the ticket window to receive these rates. One punch per cardholder per day for skiing/snowboarding or tubing.</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <template id="personTemplate">
+    <fieldset class="person-card">
+      <legend class="sr-only">Other cardholder</legend>
+      <div class="person-heading"><h3>Person <span class="person-number"></span></h3><button class="remove-button" type="button" aria-label="Remove person">Remove</button></div>
+      <div class="field-grid two">
+        <label>First name <input data-field="firstName" autocomplete="off" required maxlength="80"></label>
+        <label>Last name <input data-field="lastName" autocomplete="off" required maxlength="80"></label>
+      </div>
+      <div class="field-grid two person-options">
+        <label>Cardholder type <select data-field="type"><option value="Student">Student</option><option value="Adult">Adult</option></select></label>
+      </div>
+    </fieldset>
+  </template>
+  <footer class="wrap footer">West Middle School Ski Club</footer>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "12eb7fe94dc54f6b9ae5ec940f3f2a9b"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
