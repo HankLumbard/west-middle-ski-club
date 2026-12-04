@@ -328,6 +328,12 @@
       payload.people.length + ' ' + (payload.people.length === 1 ? 'punch card' : 'punch cards') +
       ' registered for ' + payload.guardian.firstName + ' ' + payload.guardian.lastName + '.';
     document.querySelector('#receiptId').textContent = displayId;
+    const lateSignupEmail = document.querySelector('#lateSignupEmail');
+    if (lateSignupEmail) {
+      const recipient = lateSignupEmail.getAttribute('href').split('?')[0];
+      lateSignupEmail.href = recipient + '?subject=' +
+        encodeURIComponent('Late ski club signup - Registration ID: ' + displayId);
+    }
     document.querySelector('#receiptTotal').textContent = formatMoney(payload.total);
     document.querySelector('#receiptNote').textContent = 'West Middle Ski Club ' + displayId;
     const links = venmoUrl(payload, displayId);
