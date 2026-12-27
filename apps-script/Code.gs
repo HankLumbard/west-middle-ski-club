@@ -117,7 +117,7 @@ function initializeStudentGoalTracker() {
 
 // Registration configuration is maintained in code; no Settings-tab reads.
 function getRegistrationSettings_() {
-  return { registrationOpen: true, cardPrices: { Student: 45, Adult: 45 } };
+  return { registrationOpen: false, cardPrices: { Student: 45, Adult: 45 } };
 }
 
 function getPublicSettings_() {
@@ -149,6 +149,7 @@ function doPost(e) {
         result = { kind: 'west-ski-registration', nonce: nonce, registrationId: id, displayId: prior.displayId, ok: true, duplicate: true };
       } else {
         const settings = getRegistrationSettings_();
+        if (!settings.registrationOpen) throw new Error('Registration for this season is closed. Contact Henry for help with an existing registration.');
         validate_(payload, settings);
         verifyTurnstile_(payload.turnstileToken);
         enforceRegistrationLimits_(existingSheet, payload.guardian.email, new Date());
