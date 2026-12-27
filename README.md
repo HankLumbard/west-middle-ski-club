@@ -1,15 +1,21 @@
 # West Middle School Ski Club signup
 
-Static signup website plus a Google Sheets Apps Script backend for punch-card registrations. Registration stays open and the website no longer requests registration status or settings from Google Sheets. Confirmed prices are maintained in `script.js`; server-side card prices ($45 each) are maintained in `getRegistrationSettings_()` in `apps-script/Code.gs`. The old Settings tab is no longer used for page loads or submissions.
+Static signup website plus a Google Sheets Apps Script backend for punch-card registrations. The 2026–2027 signup window is closed. The public landing page and direct signup URL now show a closure notice with existing-cardholder help and prices. The original registration flow is preserved in Git history; the site does not request registration status or settings from Google Sheets. Confirmed prices are maintained in `script.js`; server-side card prices ($45 each) are maintained in `getRegistrationSettings_()` in `apps-script/Code.gs`. The old Settings tab is no longer used for page loads or submissions.
 
 ## Set up the Google Sheet
 
 1. Open the private registration sheet and choose **Extensions → Apps Script**.
 2. Replace `Code.gs` with `apps-script/Code.gs` and save.
 3. Update the existing deployment: **Deploy → Manage deployments → Edit → New version → Deploy**, keeping **Execute as: Me** and **Who has access: Anyone**.
-4. Visit the website. Registration appears immediately; Turnstile verification is still required before submission.
+4. For an open season, visit the restored signup page. Turnstile verification is required before submission. While closed, the page does not load the registration form.
 
 The deployed `/exec` URL and public Turnstile site key are in `config.js`. Private verification keys remain in Apps Script properties. Google Sheets collects registrations; its registration-open checkbox no longer controls the form or submission acceptance after redeployment.
+
+## Reopening for the next season
+
+The existing QR code, TinyURL, and `signup.html` address are unchanged. To reopen, restore the pre-closeout versions of `index.html`, `signup.html`, and `faq.html` from commit `2e12fc37c768b6de0af14d8e7854feb44b774875`, update the new season's copy and pricing, and make the homepage link directly to the signup form. In `apps-script/Code.gs`, set `registrationOpen: true` in `getRegistrationSettings_()` and deploy a new version of the existing Apps Script web app; keep its URL and existing credentials. Retain the new server-side check so the flag is enforced for future closures. Verify both paths and only use a real registration test with organizer approval. Do not reinitialize or alter archived registrations.
+
+For server-side season closure, the repository copy of `Code.gs` will reject new registrations while `registrationOpen` is false. This guard only takes effect on the live endpoint after the existing Apps Script deployment is updated; GitHub Pages publishes the public pages independently.
 
 ## October 2026 cardholder pricing
 
